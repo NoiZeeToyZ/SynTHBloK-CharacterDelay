@@ -566,6 +566,8 @@ void SynTHBloKFXModule::process(const ProcessArgs& args) {
     float readPosF = (float)writePos - (delaySamples + modOffset);
     while (readPosF < 0.f)
         readPosF += maxDelay;
+    if (readPosF >= maxDelay)   // a tiny negative value + maxDelay rounds to exactly maxDelay in float (RareBreeds #4)
+        readPosF -= maxDelay;
 
     int readPos0 = (int)readPosF;
     int readPos1 = readPos0 + 1;
