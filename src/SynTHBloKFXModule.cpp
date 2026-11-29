@@ -380,7 +380,8 @@ struct SynTHBloKFXWidget : ModuleWidget {
         addChild(createLightCentered<TinyLight<RedGreenBlueLight>>(mm2px(Vec(56.3f, JY[2])), module, DL::CLOCK_TINY_RED));
 
         // bottom row: IN L, IN R, then OUT L, OUT R, SIDE on the output plate
-        const float BX[5] = {7.3f, 18.1f, 30.5f, 41.6f, 52.7f}, BY = 115.6f, LY = 120.3f;
+        const float BX[5] = {7.3f, 18.1f, 31.6f, 41.6f, 51.6f}, BY = 115.6f, LY = 120.3f;   // (Nov 29 2026) outs evenly at 10 mm
+        addOutPlate(this, 26.58f, 108.6f, 56.62f, 122.0f);   // house output plate: L OUT R + SIDE
         addInput(createInputCentered<BlackJack>(mm2px(Vec(BX[0], BY)), module, DL::IN_L_INPUT));
         addInput(createInputCentered<BlackJack>(mm2px(Vec(BX[1], BY)), module, DL::IN_R_INPUT));
         addOutput(createOutputCentered<BlackJack>(mm2px(Vec(BX[2], BY)), module, DL::LEFT_OUTPUT));
