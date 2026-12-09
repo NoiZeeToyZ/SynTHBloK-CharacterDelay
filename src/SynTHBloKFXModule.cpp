@@ -334,6 +334,7 @@ struct SynTHBloKFXWidget : ModuleWidget {
         // Panel polish (Nov 29 2026): VCV screw spots + NoiZee ToYz lettering on the bottom rail
         addStdScrews(this);
         addNztFooter(this);
+        addLightSwap(this, "res/SynTHBloKFX.svg");   // LIGHT PANEL (Dec 5 2026): the menu's light face
 
         DelayDisplay* oledW = new DelayDisplay;
         oledW->module = module;
@@ -364,7 +365,7 @@ struct SynTHBloKFXWidget : ModuleWidget {
                             DL::MOD_DEPTH_CV_TINY_RED, DL::MOD_RATE_CV_TINY_RED, DL::DUCKING_CV_TINY_RED, DL::WIDTH_CV_TINY_RED};
         for (int i = 0; i < 8; i++) {
             float x = KX[i % 3];
-            addParam(createParamCentered<RoundBlackKnob>(mm2px(Vec(x, KY[i / 3])), module, knob[i]));
+            addParam(createParamCentered<NztGK_M>(mm2px(Vec(x, KY[i / 3])), module, knob[i]));
             addInput(createInputCentered<BlackJack>(mm2px(Vec(x, JY[i / 3])), module, cv[i]));
             addChild(createLightCentered<TinyLight<RedGreenBlueLight>>(mm2px(Vec(x, JY[i / 3] - 4.6f)), module, led[i]));
         }
@@ -391,6 +392,7 @@ struct SynTHBloKFXWidget : ModuleWidget {
         for (int i = 0; i < 5; i++)
             addChild(createLightCentered<TinyLight<RedGreenBlueLight>>(mm2px(Vec(BX[i], LY)), module, bl[i]));
     }
+    void appendContextMenu(Menu* menu) override { addLightMenu(menu, module); }   // LIGHT PANEL (Dec 5 2026)
 };
 // -----------------------------------------------------------------------------
 // HELPER DSP FUNCTIONS (UPGRADED ENGINE)
@@ -927,4 +929,4 @@ void SynTHBloKFXModule::pingPongMix(float& dl, float& dr, float width) {
 // MODEL
 // -----------------------------------------------------------------------------
 Model* modelSynTHBloKFX =
-    createModel<SynTHBloKFXModule, SynTHBloKFXWidget>("FX");
+    createModel<WithLight<SynTHBloKFXModule>, SynTHBloKFXWidget>("FX");
